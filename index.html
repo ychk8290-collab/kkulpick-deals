@@ -470,7 +470,7 @@
 <div class="wrap">
   <header class="head">
     <h1 class="title">유사장 꿀템 특가 모음판</h1>
-    <p class="sub">2026-12-20 알리 신박 꿀템 6종 + 오늘의 특가 13종, 총 19종을 모았어요. 맨 위에 알리익스프레스 신박템 6종을 먼저 올렸고, 아래에 오늘의집 9종과 알리 4종 특가가 이어집니다.</p>
+    <p class="sub">2026-12-21 오늘의집 오늘의딜·생활 특가 9종 + 알리익스프레스 오늘의 특가 4종, 총 13종을 모았어요. 위에 오늘의집 9종(음식·간식 5종 + 생활·가전 4종), 아래에 알리 1만 원 이하 꿀템 4종이 이어집니다.</p>
   </header>
 
   <nav class="shortcuts" aria-label="바로가기">
@@ -486,7 +486,7 @@
 
   <div class="search">
     <label class="sr-only" for="q">상품 검색</label>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 샤워기, 이불, 가습기">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 이불, 키위, 물티슈">
   </div>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="플랫폼 필터"></div>
@@ -498,8 +498,8 @@
   <div class="grid" id="grid"></div>
 
   <footer class="foot">
-    <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동, 알리익스프레스 어필리에이트 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다.</p>
-    <p><strong>2026-12-20 특가 기준</strong> · 알리 신박 꿀템 6종은 18:40~18:55, 오늘의 특가 13종(생활템 8종 18:05~18:20 · 음식·간식 5종 18:25~18:50)은 같은 날 조회한 가격이에요. 오늘만 적용되는 한정 딜·쿠폰가·결제할인가가 섞여 있어 조건(쿠폰 받기, 카카오페이 10% 결제할인, 오늘의딜 자정 마감, ₩10,000 이상 무료배송, 샤워헤드 Temp control S/B 옵션 선택 등)에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
+    <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다. 알리익스프레스 어필리에이트 활동으로도 소정의 수수료를 받을 수 있습니다.</p>
+    <p><strong>2026-12-21 특가 기준</strong> · 오늘의집 9종과 알리익스프레스 4종은 2026-12-21 08:40~08:55에 조회한 가격이에요. 오늘만 적용되는 한정 딜·쿠폰가·결제할인가가 섞여 있어 조건(쿠폰 받기, 카카오페이 10% 결제할인, 오늘의딜 자정 마감, 알리 ₩10,000 이상 무료배송, 옵션 선택 등)에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
     <p>가격·재고·배송 조건은 조회 시점 기준이며 달라질 수 있어요. 오늘의 특가는 한정 수량이거나 다음 날 가격이 바뀔 수 있어요.</p>
   </footer>
 </div>
@@ -526,236 +526,165 @@
     { id: 'ali',    label: '알리익스프레스' }
   ];
 
-  /* 섹션 순서: 신박템이 항상 맨 앞, 그 아래 오늘의 특가 */
+  /* 섹션 순서: 오늘의집 오늘의 특가 → 알리익스프레스 오늘의 특가 */
   var SECTIONS = [
-    { id: 'novel', title: '🔥 신박한 꿀템' },
-    { id: 'deal',  title: '오늘의 특가' }
+    { id: 'ohou', title: '오늘의집 오늘의 특가' },
+    { id: 'ali',  title: '알리익스프레스 오늘의 특가' }
   ];
 
-  /* 2026-12-20 알리 신박 꿀템 6종(생활·가전) + 오늘의 특가 13종(생활·가전 7 · 음식·간식 6) — 총 19종 (오늘의집 9 · 알리익스프레스 10) */
+  /* 2026-12-21 오늘의집 오늘의딜·생활 특가 9종(음식·간식 5 · 생활·가전 4) + 알리익스프레스 오늘의 특가 4종 — 총 13종 */
   var PRODUCTS = [
     {
-      id: 'novel-shower-head', platform: 'ali', group: 'living', section: 'novel', cat: 'bath', store: '알리익스프레스',
-      name: 'LED 디지털 온도 표시 샤워헤드 (컬러풀 팬 스프레이 · 온도 조절)',
-      price: 13200, ptag: '본품가', badge: '신박템',
-      meta: '★4.7 · 리뷰 187 · 600+ 판매',
-      ship: '무료배송 (₩10,000 이상 주문 시) · 12/22~29 도착 예정 · 재고 197~199',
-      cond: 'Temp control S 13,200원 / Temp control B 13,700원 · 3개 이상 S 개당 10,400원 · LED창 수온 숫자 표시 + 360° 회전 + 원터치 정지',
-      caution: '기본 선택 1,566원은 거치대(Black Holder) 부속품 → 본품은 Temp control S(13,200원) 선택 필수 · 리뷰 태그 "부정확한 온도 표시" 5 · 1★ "35도 넘어가도 녹색불만" 1건',
-      img: 'images/26-ali-shower-head-temp.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3oRCxv3',
-      kw: '샤워기 샤워헤드 온도 led 디지털 욕실 수온 온도표시'
+      id: 'deal-samdasu', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
+      name: '광동 제주 삼다수 그린 2L 12입 (무라벨/유라벨 랜덤발송)',
+      orig: 25600, price: 13200, pct: 48, ptag: '쿠폰가 11,880', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 16,960 · 생수 1위',
+      ship: '무료배송 · 12/24(목) 이내 도착 95% · 제주·도서산간 배송 불가',
+      cond: '삼다수 2L 12입 (라벨 랜덤) · 쿠폰 받기 시 11,880원',
+      caution: '제주·도서산간 배송 불가 · 반품비 3,000원',
+      img: 'images/01-samdasoo-2l-12.jpg',
+      url: 'https://ozip.me/wnGNUhI?af',
+      kw: '생수 삼다수 물 2L 먹는샘물 음료'
     },
     {
-      id: 'novel-shower-thermo', platform: 'ali', group: 'living', section: 'novel', cat: 'bath', store: '알리익스프레스',
-      name: '자가발전 LED 샤워 수온 모니터 (샤워헤드·호스 사이 장착)',
-      price: 14700, ptag: '+배송비 1,300', badge: '신박템',
-      meta: '★4.7 · 리뷰 399 · 2,000+ 판매',
-      ship: '배송비 ₩1,300 · 12/28~30 도착 예정 · 재고 51',
-      cond: 'LS-01 / LS-05 색상 2종 · 3개 이상 개당 11,850원 · 배터리·전원 없이 물 흐름으로 자가발전 · 타이머 기능',
-      caution: '리뷰에 수압 약해짐·발전 소음·장착 각도에 따라 화면 가림 의견 · 배송비 포함 약 16,000원',
-      img: 'images/27-ali-shower-thermometer.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3iBcUzr',
-      kw: '샤워기 온도계 수온 모니터 led 자가발전 욕실 온도'
+      id: 'deal-chicken-cut', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
+      name: '늘신선 [전북] 절단육(24조각내외) 1kg+1kg / 두메산골 농장직송',
+      orig: 49900, price: 24140, pct: 51, ptag: '쿠폰가 21,726', badge: '오늘의딜',
+      meta: '★4.9 · 리뷰 1,520 · 정육·계란 4위',
+      ship: '무료배송 · 12:00 전 결제 시 오늘출발 · 12/24(목) 이내 도착 83% · 제주·도서산간 불가',
+      cond: '옵션 8종 · 대표 닭다리살(순살정육) 1kg+1kg 24,140원 / 절단육(24조각내외) 1kg+1kg 14,480원 / 닭다리(북채) 21,730원 등 · 쿠폰 받기 시 21,726원',
+      caution: '옵션별 가격 차이 큼(절단육 옵션 14,480원) · 반품비 3,500원',
+      img: 'images/02-chicken-cut-1kg-2.jpg',
+      url: 'https://ozip.me/J9b253S?af',
+      kw: '닭고기 절단육 닭다리 정육 식품'
     },
     {
-      id: 'novel-screwdriver', platform: 'ali', group: 'living', section: 'novel', cat: 'tool', store: '알리익스프레스',
-      name: '6 in 1 정밀 전동 스크루 드라이버 세트 (펜형 · USB-C 충전)',
-      orig: 30383, price: 15200, pct: 49, badge: '신박템',
-      meta: '★4.9 · 리뷰 1,858 · 10,000+ 판매',
-      ship: '무료배송 · 12/24~26 도착 예정 · 재고 26',
-      cond: 'N20 handle 4 bits (본체 + PH000/PH00/P2/Y0.6) · 알루미늄 펜형 · 자석 비트 4종 · LED 인디케이터',
-      caution: 'KC 인증정보 판매자 미제공 · 재고 26개 · 안경·시계·휴대폰 수리용 정밀 소형(큰 토크 아님)',
-      img: 'images/28-ali-mini-screwdriver.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c4VkrwCz',
-      kw: '드라이버 전동 스크루 드라이버 정밀 미니 공구 수리'
+      id: 'deal-tomato', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
+      name: '이프레시 [산지직송] 탱글탱글 대추방울토마토 2kg / 3kg / 5kg 로얄과 실중량',
+      orig: 27900, price: 9900, pct: 64, ptag: '쿠폰가 8,910', badge: '오늘의 특가',
+      meta: '★4.7 · 리뷰 5,818 · 과일 3위',
+      ship: '무료배송 · 12/28(월) 이내 도착 예정 · 제주·도서산간 배송 불가',
+      cond: '방울토마토 2kg (로얄과) · 3kg/5kg·등급 선택 · 쿠폰 받기 시 8,910원',
+      caution: '도착 예정 12/28로 다소 늦음 · 반품비 3,000원',
+      img: 'images/03-tomato-2kg.jpg',
+      url: 'https://ozip.me/xnIE1Vt?af',
+      kw: '토마토 방울토마토 대추과일 채소'
     },
     {
-      id: 'novel-digital-spoon', platform: 'ali', group: 'living', section: 'novel', cat: 'kitchen', store: '알리익스프레스',
-      name: 'LCD 저울 계량 스푼 500g / 0.1g (4단위 변환)',
-      orig: 7333, price: 3520, pct: 52, badge: '신박템',
-      meta: '★4.9 · 리뷰 4,166 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정 · 재고 9',
-      cond: 'White · 500g / 0.1g LCD · MODE / TARE / HOLD 버튼 · 커피·분유·사료 계량',
-      caution: '버튼 배터리(2302급) 미포함 사례 있음 · 재고 9개 한정 · 리뷰·판매 수치에 유사상품 합산분 포함',
-      img: 'images/29-ali-digital-spoon.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c2ul4MOt',
-      kw: '계량 스푼 저울 주방 전자 커피 베이킹 분유'
+      id: 'deal-linebasa', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
+      name: '동아오츠카 [20+20] 라인바싸 탄산수 500ml 20입*2박스 (총 40입)',
+      orig: 22900, price: 17600, pct: 23, ptag: '쿠폰가 15,840', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 17,146 · 탄산수 1위',
+      ship: '무료배송 · 09:00 전 결제 시 오늘출발 · 12/23(수) 이내 도착 96% · 제주·도서산간 5,000원',
+      cond: '맛 선택 · 500ml 20입+20입 총 40입 · 쿠폰 받기 시 15,840원',
+      img: 'images/04-linebasa-sparkling-40.jpg',
+      url: 'https://ozip.me/NbIKhgZ?af',
+      kw: '탄산수 라인바싸 제로 음료 500ml'
     },
     {
-      id: 'novel-air-pump', platform: 'ali', group: 'living', section: 'novel', cat: 'tool', store: '알리익스프레스',
-      name: 'LEIBOO 무선 자동차 공기 압축기 (디지털 디스플레이 · 자동 정지)',
-      orig: 30521, price: 14650, pct: 52, badge: '신박템',
-      meta: '★4.9 · 리뷰 6,425 · 10,000+ 판매',
-      ship: '무료배송 · 12/24~26 도착 예정 · 재고 1,213',
-      cond: 'Wireless(무선) · 7.4V 0.45kg · 원하는 압력 설정 시 자동 정지 · 자동차·오토바이·자전거·공 대응',
-      caution: '리뷰에 작동 소리 큼·전원 버튼 오작동 주의 의견 · 케이스 보관 권장',
-      img: 'images/30-ali-air-pump.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3ESLb53',
-      kw: '공기 펌프 타이어 압축기 자동차 무선 자전거 자전거펌프'
+      id: 'deal-kiwi', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
+      name: '맛젤 [특대과] 제스프리 썬 골드키위 11입 1.5kg내외',
+      orig: 27900, price: 12990, pct: 53, ptag: '쿠폰가 11,691', badge: '오늘의 특가',
+      meta: '★4.8 · 리뷰 854 · 과일 22위',
+      ship: '무료배송 · 13:00 전 결제 시 오늘출발 · 12/23(수) 이내 도착 90% · 제주·도서산간 7,000원',
+      cond: '특대과 11입 1.5kg내외 · 사이즈 선택 · 쿠폰 받기 시 11,691원 · 카카오페이 최대 10% 결제할인',
+      img: 'images/05-gold-kiwi-11.jpg',
+      url: 'https://ozip.me/XXlpK9Z?af',
+      kw: '키위 골드키위 제스프리 과일'
     },
     {
-      id: 'novel-vacuum-sealer', platform: 'ali', group: 'living', section: 'novel', cat: 'kitchen', store: '알리익스프레스',
-      name: 'USB 충전식 미니 진공 펌프 · 자동 전기 진공 실러 (진공백 포함)',
-      orig: 12917, price: 6200, pct: 52, badge: '신박템',
-      meta: '★4.9 · 리뷰 2,585 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정 · 재고 114',
-      cond: 'white (본체 + 진공백 일부) · 진공백 옵션 별도 (30Pcs 3 Size / 10Pcs 21×22cm 등)',
-      caution: 'KC 인증정보 판매자 미제공 · 평평한 상태여야 진공 · 검색 카드의 알뜰마트 ₩4,150은 다른 판매자 페이지',
-      img: 'images/31-ali-vacuum-sealer.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3mD73w9',
-      kw: '진공 포장기 실러 진공펌프 식품 보관 과일 육류 스낵'
+      id: 'deal-pickend', platform: 'ohou', group: 'living', section: 'ohou', cat: 'fabric', store: '오늘의집',
+      name: '픽켄드 [쿠폰] 시즌오프, 클래식한 패턴의 이불/패드/매커/발매트/커튼 외 모음',
+      orig: 32000, price: 9675, pct: 69, ptag: '쿠폰가', badge: '오늘의딜',
+      meta: '★4.82 · 리뷰 73,996',
+      ship: '무료배송 · 오늘의딜 자정 마감 · 배송 상품정보 참고',
+      cond: '베개커버 12,900원 → 최대 25% 쿠폰 9,675원~ · 패턴 이불·패드·발매트·커튼 등 모음전 · 상품별 쿠폰 상이',
+      caution: '선택 상품·사이즈별 가격 상이 · 쿠폰 받기 필요',
+      img: 'images/06-pickend-seasonoff-bedding.jpg',
+      url: 'https://ozip.me/V2qQTyD?af',
+      kw: '이불 패드 커튼 베개커버 발매트 패브릭 침구 픽켄드'
     },
     {
-      id: 'deal-hellosleep', platform: 'ohou', group: 'living', cat: 'fabric', store: '오늘의집',
-      name: '헬로우슬립 카스테라 워싱 차렵이불세트 43컬러',
-      orig: 79900, price: 29175, pct: 63, ptag: '쿠폰가',
-      meta: '★4.8 · 리뷰 87,047 · 이불 1위',
-      ship: '무료배송 · 내일 출발 · 12/23 도착 예정',
-      cond: '쿠폰 받기 필요 · 기본 특가 38,900원',
-      img: 'images/13-hellosleep-blanket.jpg',
-      url: 'https://ozip.me/19LGd1J?af',
-      kw: '이불 차렵이불 침구 이불세트 옥수수솜 헬로우슬립 겨울'
+      id: 'deal-kitchentowel', platform: 'ohou', group: 'living', section: 'ohou', cat: 'kitchen', store: '오늘의집',
+      name: '잘풀리는집 [오늘의집 단독] 잘풀리는오늘의집 키친타월 150매 12롤 * 2팩 (총 24롤)',
+      orig: 45000, price: 25000, pct: 44, ptag: '쿠폰가 16,000', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 13,236 · 키친타올 1위',
+      ship: '무료배송 · 10:00 전 결제 시 오늘출발 · 12/23(수) 이내 도착 91% · 제주·도서산간 5,000원',
+      cond: '150매×12롤×2팩(24롤) 단품 · 쿠폰가 16,000원 · 카카오페이 최대 10% 결제할인',
+      caution: '반품비 5,000원',
+      img: 'images/07-kitchen-towel-24.jpg',
+      url: 'https://ozip.me/b1p1ON1?af',
+      kw: '키친타월 키친타올 주방티슈 페이퍼타월'
     },
     {
-      id: 'deal-salimco', platform: 'ohou', group: 'living', cat: 'bath', store: '오늘의집',
-      name: 'THE살림앤코 1+1 국내제작 욕실화 / 생활용품 모음전',
-      orig: 27000, price: 15120, pct: 44, ptag: '쿠폰가', priceSuffix: '~',
-      meta: '★4.71 · 리뷰 120,805',
-      ship: '옵션별 배송 상이 (다수 무료배송)',
-      cond: '옵션 77개 모음전 · 옵션별 가격 상이, 일부 품절',
-      img: 'images/14-salimco-bathroom.jpg',
-      url: 'https://ozip.me/zRyv0JK?af',
-      kw: '욕실화 슬리퍼 욕실 생활용품 살림앤코'
+      id: 'deal-darum-kettle', platform: 'ohou', group: 'living', section: 'ohou', cat: 'home', store: '오늘의집',
+      name: '다룸 신규 컬러 선런칭! 멜로우 전기포트 온도조절 보온 커피포트 스텐 분유포트 ZT-10DW95',
+      orig: 99000, price: 46900, pct: 52, ptag: '쿠폰가 42,210', badge: '오늘의 특가',
+      meta: '★4.8 · 리뷰 1,483 · 전기·멀티포트 1위',
+      ship: '무료배송 · 12/23(수) 이내 도착 88% · 제주·도서산간 3,000원',
+      cond: '색상 선택 · 1L · 온도조절·보온 · 스텐 내장 · 분유포트 겸용 · 쿠폰 받기 시 42,210원',
+      img: 'images/08-darum-kettle.jpg',
+      url: 'https://ozip.me/44NUDYw?af',
+      kw: '전기포트 커피포트 분유포트 온도조절 보온 다룸'
     },
     {
-      id: 'deal-olly', platform: 'ohou', group: 'living', cat: 'bath', store: '오늘의집',
-      name: 'OLLY 1+1 냄새차단 스마트 자동 센서 휴지통 12L+16L',
-      orig: 49000, price: 17900, pct: 63, ptag: '쿠폰가',
-      meta: '★4.8 · 리뷰 21,198 · 휴지통 3위',
-      ship: '무료배송 · 내일 출발 · 12/24 도착 예정',
-      cond: '쿠폰 받기 필요 · 기본 특가 29,900원',
-      caution: '최근 리뷰에 뚜껑 경첩 파손 A/S 문의 1건(제조사 1555-3039)',
-      img: 'images/15-olly-trashcan.jpg',
-      url: 'https://ozip.me/0YbIPNJ?af',
-      kw: '휴지통 쓰레기통 센서 자동 OLLY 욕실 생활 청소'
+      id: 'deal-bebeang', platform: 'ohou', group: 'living', section: 'ohou', cat: 'bath', store: '오늘의집',
+      name: '베베앙 아기물티슈 두꺼운 프리미엄 골드 75gsm 물티슈 70매 20팩',
+      orig: 78960, price: 17820, pct: 77, ptag: '쿠폰+카페페이', badge: '오늘의딜',
+      meta: '★4.9 · 리뷰 23,347 · 물티슈 9위',
+      ship: '무료배송 · 12:00 전 결제 시 오늘출발 · 12/23(수) 이내 도착 88% · 제주·도서산간 3,000원',
+      cond: '기본 특가 37,900원 → 쿠폰가 19,800원 → 카카오페이 10% 결제할인 시 17,820원 · 75gsm 70매×20팩',
+      img: 'images/09-bebeang-wipes-20.jpg',
+      url: 'https://ozip.me/LZMr1Vu?af',
+      kw: '물티슈 아기물티슈 베베앙 티슈 생필품'
     },
     {
-      id: 'deal-eggan', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '에그앤 [산지직송] 맥반석 구운란 30구+30구 대란',
-      orig: 39900, price: 11924, pct: 70, ptag: '결제할인가',
-      meta: '★4.8 · 리뷰 5,668 · 정육·계란 2위',
-      ship: '무료배송 · 내일 출발 · 12/23 도착 예정',
-      cond: '카카오페이 10% 결제할인 기준 · 쿠폰가 13,248원 · 기본 특가 13,800원',
-      caution: '대란 한정수량 · 제주·도서산간 배송 불가 · 제조일로부터 45일',
-      img: 'images/16-eggan-eggs.jpg',
-      url: 'https://ozip.me/sLmbkon?af',
-      kw: '계란 구운란 맥반석 에그앤 식품 먹거리'
+      id: 'ali-cable-organizer', platform: 'ali', group: 'living', section: 'ali', cat: 'digital', store: '알리익스프레스',
+      name: '1/5M 케이블 정리 와이어 랩 (벨크로 타입 · 1M/3M/5M · 컷팅 가능)',
+      orig: 4540, price: 1542, pct: 66, ptag: '본품가', badge: '오늘의 특가',
+      meta: '★4.8 · 리뷰 12,213 · 100K+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/25~27 도착 예정 · 818개 남음',
+      cond: '1M black(₩1,542) 선택 · 3M black / 5M grey / 5M black 옵션 · 나일론 벨크로 · 가위로 원하는 길이만큼 절단',
+      caution: '옵션별 길이·가격 상이(1M 기준 ₩1,542)',
+      img: 'images/10-ali-cable-organizer.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c4Vg7rrn',
+      kw: '케이블 정리 전선 정리 벨크로 타이 와이어'
     },
     {
-      id: 'deal-fontana', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '폰타나 콰트로치즈 크림파스타소스 430g 2병 + 스파게티면 1kg(10인분) 증정',
-      orig: 26310, price: 9900, pct: 62, ptag: '오늘의딜',
-      meta: '★4.9 · 리뷰 70 · 소스·드레싱 1위',
-      ship: '무료배송 · 12/23 도착 예정 · 도서산간 5,000원',
-      cond: '오늘의딜 자정 마감 · 콰트로치즈 2병+스파게티면 1kg 증정 · 다른 맛 5종은 14,900원',
-      caution: '리뷰 70개로 인기 기준(500+) 미달 · 임박특가 소비기한 2027.03.24 재고부터 순차출고',
-      img: 'images/21-fontana-pasta-sauce.jpg',
-      url: 'https://ozip.me/FawvOPd?af',
-      kw: '파스타 소스 스파게티 폰타나 콰트로치즈 크림 스프 식품'
+      id: 'ali-air-duster', platform: 'ali', group: 'living', section: 'ali', cat: 'digital', store: '알리익스프레스',
+      name: '에어 더스트 블로어 미니 펌프 클리너 (카메라 렌즈·키보드·태블릿 먼지 제거)',
+      orig: 1757, price: 1662, pct: 5, ptag: '본품가', badge: '오늘의 특가',
+      meta: '★4.7 · 리뷰 795 · 5,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/25~27 도착 예정 · 240개 남음',
+      cond: '고무 벌브를 짜서 강한 바람을 내는 수동식 에어블로어 · 카메라 렌즈·키보드·회로 먼지 청소용',
+      caution: '수동식(전원·배터리 없음) · 정가 ₩1,757 → ₩1,662',
+      img: 'images/11-ali-air-duster.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c4OD8nkh',
+      kw: '에어블로어 먼지제거 카메라 청소 키보드 클리너'
     },
     {
-      id: 'deal-chocodeon', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '산과들에 초콜릿 건빵 초코건 20봉 (각 40g)',
-      orig: 25900, price: 13500, pct: 47,
-      meta: '★4.9 · 리뷰 1,143 · 쿠키·크래커 1위',
-      ship: '무료배송 · 오늘출발(평일 13:00까지) · 12/23 도착 예정 · 도서산간 4,000원',
-      cond: '초코건 20봉 단일 옵션 · 제조 12개월, 최근 12주 내 생산품 출고',
-      img: 'images/22-chocodeon-biscuit-20.jpg',
-      url: 'https://ozip.me/54qwrBm?af',
-      kw: '과자 간식 건빵 초코 초콜릿 산과들에 초코건'
+      id: 'ali-weather-clock', platform: 'ali', group: 'living', section: 'ali', cat: 'home', store: '알리익스프레스',
+      name: '미니 날씨 예보 디지털 알람 시계 (백라이트 · 온도/습도 · 요일 표시)',
+      orig: 8917, price: 4280, pct: 52, ptag: '본품가', badge: '오늘의 특가',
+      meta: '★4.5 · 리뷰 445 · 2,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/29~31 도착 예정 · 선택 색상 5개 남음',
+      cond: '90mm 원형 · 색상 6종(PURPLE·black·WHITE·light green·Pink·Blue) · LED 백라이트 · 온도·습도·요일·알람 · 날씨 아이콘 표시',
+      caution: '리뷰 태그 "어두운 화면/밝기 조절 불가" 22 · 날씨 정확도 의문 의견 · 배터리 미포함',
+      img: 'images/12-ali-weather-clock.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3G4lvp7',
+      kw: '알람시계 디지털 온도 습도 날씨 LED 탁상시계'
     },
     {
-      id: 'deal-narangsoda', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '동아오츠카 나랑드사이다 제로 345ml 뚱캔 3종 택 1박스 (총 24입)',
-      orig: 20000, price: 12900, pct: 35,
-      meta: '★4.9 · 리뷰 9,720 · 탄산음료 11위',
-      ship: '무료배송 · 12/23 도착 예정 · 도서산간 5,000원',
-      cond: '오리지널·파인애플·그린애플 택 1 · 평일 12:00 전 결제 시 오늘출발',
-      img: 'images/23-narangsoda-zero-24.jpg',
-      url: 'https://ozip.me/kWH7Yvc?af',
-      kw: '음료 탄산 사이다 제로 나랑드 제로칼로리 24입'
-    },
-    {
-      id: 'deal-hagendazs', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '하겐다즈 인기 파인트 2+1 골라담기',
-      orig: 53700, price: 31900, pct: 40,
-      meta: '★4.9 · 리뷰 4,991 · 아이스크림 1위',
-      ship: '무료배송 · 오늘출발·내일 출발 · 12/23 도착 예정 96%',
-      cond: '파인트/멀티바 선택1·선택2 (2+1 골라담기)',
-      caution: '제주·도서산간 배송 불가 · 반품비 4,000원',
-      img: 'images/24-hagendazs-pint-2plus1.jpg',
-      url: 'https://ozip.me/MDR3oyN?af',
-      kw: '아이스크림 하겐다즈 파인트 2+1 간식'
-    },
-    {
-      id: 'deal-illy-capsule', platform: 'ohou', group: 'food', cat: 'snack', store: '오늘의집',
-      name: '일리 캡슐커피 18캡슐 팩 12종 모음전 (일리 머신 전용)',
-      orig: 17000, price: 9900, pct: 41, priceSuffix: '~',
-      meta: '★4.9 · 리뷰 15,326 · 커피캡슐·드립백 2위',
-      ship: '배송비 3,000원 선결제 · 오늘출발(평일 16:00까지) · 12/23 도착 예정 95%',
-      cond: '9,900원 8종 · 10,900원 3종(인텐소·에티오피아·콜롬비아)',
-      caution: '일리 머신 전용 캡슐 · 배송비 3,000원 별도(실결제 12,900원~) · 대표 이미지의 21캡슐 캔은 미판매',
-      img: 'images/25-illy-capsule-18.jpg',
-      url: 'https://ozip.me/abxOC2D?af',
-      kw: '커피 캡슐 일리 캡슐커피 커피머신 18캡슐'
-    },
-    {
-      id: 'deal-cable', platform: 'ali', group: 'living', cat: 'digital', store: '알리익스프레스',
-      name: '4 in 1 65W 키체인 충전 케이블 (V/A/W 디스플레이)',
-      orig: 6408, price: 3320, pct: 48,
-      meta: '★4.7 · 리뷰 4,272 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정',
-      cond: '1/2PCS 옵션 · USB-C(V/A/W 디스플레이) 타입 포함',
-      img: 'images/17-keychain-cable.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c4ccvHkt',
-      kw: '케이블 충전선 usb c 타입 키체인 65w 디스플레이'
-    },
-    {
-      id: 'deal-led-curtain', platform: 'ali', group: 'living', cat: 'home', store: '알리익스프레스',
-      name: 'LED 커튼형 스트링 조명 (8모드 · USB · 리모컨)',
-      orig: 5261, price: 2420, pct: 54,
-      meta: '★4.5 · 리뷰 1,242 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/28~30 도착 예정',
-      cond: '3M×1M 100LED 기본 외 3M×2M·3M×3M·6M×3M · 색상 6종',
-      caution: '리뷰 태그 "부정확한 설명" 53 — 사이즈·색상 옵션 확인 필요',
-      img: 'images/18-led-curtain-light.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3R2ycRL',
-      kw: '조명 스트링 커튼 led 크리스마스 인테리어'
-    },
-    {
-      id: 'deal-wood-clock', platform: 'ali', group: 'living', cat: 'home', store: '알리익스프레스',
-      name: '나무 LED 디지털 알람 시계 (온도 표시)',
-      orig: 27688, price: 8860, pct: 68,
-      meta: '★4.7 · 리뷰 815 · 5,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정',
-      cond: 'Niditon KR 공식 스토어(96.1%) · 색상 Bamboo·Brown·블랙·화이트 등',
-      caution: '리뷰 태그 "불편한 기능" 34',
-      img: 'images/19-wood-clock.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3hvQ0T3',
-      kw: '시계 알람시계 탁상시계 led 나무 디지털 인테리어'
-    },
-    {
-      id: 'deal-humidifier', platform: 'ali', group: 'living', cat: 'home', store: '알리익스프레스',
-      name: '대용량 이중 스프레이 포트 쿨 미스트 데스크탑 가습기',
-      orig: 28324, price: 9900, pct: 65,
-      meta: '★4.5 · 리뷰 515 · 3,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정 · 재고 14',
-      cond: '1.3L · 280ml/h · 36dB · 특가 리스트 표기 9,630원',
-      caution: 'KC 인증정보 판매자 미제공 · 리뷰 태그 "효과 미미" 24',
-      img: 'images/20-cooskr-humidifier.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3TRAUL3',
-      kw: '가습기 쿨미스트 대용량 미스트 데스크탑'
+      id: 'ali-arch-slippers', platform: 'ali', group: 'living', section: 'ali', cat: 'bath', store: '알리익스프레스',
+      name: '아치 서포트 미끄럼방지 슬리퍼 (통굽 3~5cm · 남녀공용 · 실내외 겸용)',
+      orig: 18723, price: 8800, pct: 53, ptag: '본품가', badge: '오늘의 특가',
+      meta: '★4.5 · 리뷰 2,436 · 10,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/29~31 도착 예정 · 선택 옵션 3개 남음',
+      cond: '아치 서포트 인솔 · 두꺼운 통굽(3~5cm) · 미끄럼방지 · 색상 30종 · 사이즈 40-41(KR 255) / 42-43(KR 265) / 44-45',
+      caution: '리뷰 태그 "작게 나옴" 65 — 한 사이즈 크게 권장 · 남성용(260 기준) · 선택 옵션 3개 남음',
+      img: 'images/13-ali-arch-slippers.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c4b5Uzo1',
+      kw: '슬리퍼 아치 서포트 미끄럼방지 실내화 통굽'
     }
   ];
 
@@ -1008,8 +937,9 @@
     if (state.q) {
       countEl.textContent = '“' + state.q + '” 검색 결과 ' + list.length + '개';
     } else if (state.tab === 'all') {
-      var nNovel = list.filter(function (p) { return (p.section || 'deal') === 'novel'; }).length;
-      countEl.textContent = '전체 ' + list.length + '개 · 🔥 신박템 ' + nNovel + ' + 오늘의 특가 ' + (list.length - nNovel) + ' · 2026-12-20 기준';
+      var nOhou = list.filter(function (p) { return p.platform === 'ohou'; }).length;
+      var nAli = list.filter(function (p) { return p.platform === 'ali'; }).length;
+      countEl.textContent = '전체 ' + list.length + '개 · 오늘의집 ' + nOhou + ' + 알리익스프레스 ' + nAli + ' · 2026-12-21 기준';
     } else {
       countEl.textContent = tabName(state.tab) + ' ' + list.length + '개';
     }
