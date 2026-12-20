@@ -24,6 +24,8 @@
     --cat-snack: #C27000;
     --cat-fabric: #0B7A70;
     --cat-digital: #B8336A;
+    --cat-kitchen: #2F855A;
+    --cat-tool: #475569;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -43,6 +45,8 @@
       --cat-snack: #F0A83C;
       --cat-fabric: #5FD0C2;
       --cat-digital: #FF8DC0;
+      --cat-kitchen: #6FD6A0;
+      --cat-tool: #B6C2CF;
     }
   }
   * { box-sizing: border-box; }
@@ -218,6 +222,26 @@
   }
   @media (min-width: 900px) {
     .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  }
+  .sec-head {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 6px 4px 0;
+  }
+  .sec-head:first-child { margin-top: 0; }
+  .sec-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  .sec-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
   }
   .card {
     display: flex;
@@ -446,7 +470,7 @@
 <div class="wrap">
   <header class="head">
     <h1 class="title">유사장 꿀템 특가 모음판</h1>
-    <p class="sub">2026-12-20 오늘의집 · 알리익스프레스 오늘의 특가 13종을 모아 두었어요. 직접 고른 가성비 생활템 8종과 음식·간식 5종입니다.</p>
+    <p class="sub">2026-12-20 알리 신박 꿀템 6종 + 오늘의 특가 13종, 총 19종을 모았어요. 맨 위에 알리익스프레스 신박템 6종을 먼저 올렸고, 아래에 오늘의집 9종과 알리 4종 특가가 이어집니다.</p>
   </header>
 
   <nav class="shortcuts" aria-label="바로가기">
@@ -462,7 +486,7 @@
 
   <div class="search">
     <label class="sr-only" for="q">상품 검색</label>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 이불, 가습기, 커피">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 샤워기, 이불, 가습기">
   </div>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="플랫폼 필터"></div>
@@ -474,8 +498,8 @@
   <div class="grid" id="grid"></div>
 
   <footer class="foot">
-    <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다.</p>
-    <p><strong>2026-12-20 특가 기준</strong> · 오늘의 특가 13종은 2026-12-20 18:05~18:50 조회 가격이에요. 생활템 8종(18:05~18:20)과 음식·간식 5종(18:25~18:50)을 담았어요. 오늘만 적용되는 한정 딜·쿠폰가·결제할인가가 섞여 있어 조건(쿠폰 받기, 카카오페이 10% 결제할인, 오늘의딜 자정 마감, ₩10,000 이상 무료배송 등)에 따라 실제 결제 금액이 달라질 수 있어요.</p>
+    <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동, 알리익스프레스 어필리에이트 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다.</p>
+    <p><strong>2026-12-20 특가 기준</strong> · 알리 신박 꿀템 6종은 18:40~18:55, 오늘의 특가 13종(생활템 8종 18:05~18:20 · 음식·간식 5종 18:25~18:50)은 같은 날 조회한 가격이에요. 오늘만 적용되는 한정 딜·쿠폰가·결제할인가가 섞여 있어 조건(쿠폰 받기, 카카오페이 10% 결제할인, 오늘의딜 자정 마감, ₩10,000 이상 무료배송, 샤워헤드 Temp control S/B 옵션 선택 등)에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
     <p>가격·재고·배송 조건은 조회 시점 기준이며 달라질 수 있어요. 오늘의 특가는 한정 수량이거나 다음 날 가격이 바뀔 수 있어요.</p>
   </footer>
 </div>
@@ -489,7 +513,9 @@
     home:    { label: '가전·인테리어', color: 'var(--cat-home)' },
     snack:   { label: '음식·간식',     color: 'var(--cat-snack)' },
     fabric:  { label: '패브릭·침구',   color: 'var(--cat-fabric)' },
-    digital: { label: '디지털·액세서리', color: 'var(--cat-digital)' }
+    digital: { label: '디지털·액세서리', color: 'var(--cat-digital)' },
+    kitchen: { label: '주방·생활',     color: 'var(--cat-kitchen)' },
+    tool:    { label: '공구·차량',     color: 'var(--cat-tool)' }
   };
 
   var TABS = [
@@ -500,8 +526,86 @@
     { id: 'ali',    label: '알리익스프레스' }
   ];
 
-  /* 2026-12-20 오늘의 특가 13종 (생활·가전 7 · 음식·간식 6 / 오늘의집 9 · 알리익스프레스 4) */
+  /* 섹션 순서: 신박템이 항상 맨 앞, 그 아래 오늘의 특가 */
+  var SECTIONS = [
+    { id: 'novel', title: '🔥 신박한 꿀템' },
+    { id: 'deal',  title: '오늘의 특가' }
+  ];
+
+  /* 2026-12-20 알리 신박 꿀템 6종(생활·가전) + 오늘의 특가 13종(생활·가전 7 · 음식·간식 6) — 총 19종 (오늘의집 9 · 알리익스프레스 10) */
   var PRODUCTS = [
+    {
+      id: 'novel-shower-head', platform: 'ali', group: 'living', section: 'novel', cat: 'bath', store: '알리익스프레스',
+      name: 'LED 디지털 온도 표시 샤워헤드 (컬러풀 팬 스프레이 · 온도 조절)',
+      price: 13200, ptag: '본품가', badge: '신박템',
+      meta: '★4.7 · 리뷰 187 · 600+ 판매',
+      ship: '무료배송 (₩10,000 이상 주문 시) · 12/22~29 도착 예정 · 재고 197~199',
+      cond: 'Temp control S 13,200원 / Temp control B 13,700원 · 3개 이상 S 개당 10,400원 · LED창 수온 숫자 표시 + 360° 회전 + 원터치 정지',
+      caution: '기본 선택 1,566원은 거치대(Black Holder) 부속품 → 본품은 Temp control S(13,200원) 선택 필수 · 리뷰 태그 "부정확한 온도 표시" 5 · 1★ "35도 넘어가도 녹색불만" 1건',
+      img: 'images/26-ali-shower-head-temp.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3oRCxv3',
+      kw: '샤워기 샤워헤드 온도 led 디지털 욕실 수온 온도표시'
+    },
+    {
+      id: 'novel-shower-thermo', platform: 'ali', group: 'living', section: 'novel', cat: 'bath', store: '알리익스프레스',
+      name: '자가발전 LED 샤워 수온 모니터 (샤워헤드·호스 사이 장착)',
+      price: 14700, ptag: '+배송비 1,300', badge: '신박템',
+      meta: '★4.7 · 리뷰 399 · 2,000+ 판매',
+      ship: '배송비 ₩1,300 · 12/28~30 도착 예정 · 재고 51',
+      cond: 'LS-01 / LS-05 색상 2종 · 3개 이상 개당 11,850원 · 배터리·전원 없이 물 흐름으로 자가발전 · 타이머 기능',
+      caution: '리뷰에 수압 약해짐·발전 소음·장착 각도에 따라 화면 가림 의견 · 배송비 포함 약 16,000원',
+      img: 'images/27-ali-shower-thermometer.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3iBcUzr',
+      kw: '샤워기 온도계 수온 모니터 led 자가발전 욕실 온도'
+    },
+    {
+      id: 'novel-screwdriver', platform: 'ali', group: 'living', section: 'novel', cat: 'tool', store: '알리익스프레스',
+      name: '6 in 1 정밀 전동 스크루 드라이버 세트 (펜형 · USB-C 충전)',
+      orig: 30383, price: 15200, pct: 49, badge: '신박템',
+      meta: '★4.9 · 리뷰 1,858 · 10,000+ 판매',
+      ship: '무료배송 · 12/24~26 도착 예정 · 재고 26',
+      cond: 'N20 handle 4 bits (본체 + PH000/PH00/P2/Y0.6) · 알루미늄 펜형 · 자석 비트 4종 · LED 인디케이터',
+      caution: 'KC 인증정보 판매자 미제공 · 재고 26개 · 안경·시계·휴대폰 수리용 정밀 소형(큰 토크 아님)',
+      img: 'images/28-ali-mini-screwdriver.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c4VkrwCz',
+      kw: '드라이버 전동 스크루 드라이버 정밀 미니 공구 수리'
+    },
+    {
+      id: 'novel-digital-spoon', platform: 'ali', group: 'living', section: 'novel', cat: 'kitchen', store: '알리익스프레스',
+      name: 'LCD 저울 계량 스푼 500g / 0.1g (4단위 변환)',
+      orig: 7333, price: 3520, pct: 52, badge: '신박템',
+      meta: '★4.9 · 리뷰 4,166 · 10,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정 · 재고 9',
+      cond: 'White · 500g / 0.1g LCD · MODE / TARE / HOLD 버튼 · 커피·분유·사료 계량',
+      caution: '버튼 배터리(2302급) 미포함 사례 있음 · 재고 9개 한정 · 리뷰·판매 수치에 유사상품 합산분 포함',
+      img: 'images/29-ali-digital-spoon.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c2ul4MOt',
+      kw: '계량 스푼 저울 주방 전자 커피 베이킹 분유'
+    },
+    {
+      id: 'novel-air-pump', platform: 'ali', group: 'living', section: 'novel', cat: 'tool', store: '알리익스프레스',
+      name: 'LEIBOO 무선 자동차 공기 압축기 (디지털 디스플레이 · 자동 정지)',
+      orig: 30521, price: 14650, pct: 52, badge: '신박템',
+      meta: '★4.9 · 리뷰 6,425 · 10,000+ 판매',
+      ship: '무료배송 · 12/24~26 도착 예정 · 재고 1,213',
+      cond: 'Wireless(무선) · 7.4V 0.45kg · 원하는 압력 설정 시 자동 정지 · 자동차·오토바이·자전거·공 대응',
+      caution: '리뷰에 작동 소리 큼·전원 버튼 오작동 주의 의견 · 케이스 보관 권장',
+      img: 'images/30-ali-air-pump.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3ESLb53',
+      kw: '공기 펌프 타이어 압축기 자동차 무선 자전거 자전거펌프'
+    },
+    {
+      id: 'novel-vacuum-sealer', platform: 'ali', group: 'living', section: 'novel', cat: 'kitchen', store: '알리익스프레스',
+      name: 'USB 충전식 미니 진공 펌프 · 자동 전기 진공 실러 (진공백 포함)',
+      orig: 12917, price: 6200, pct: 52, badge: '신박템',
+      meta: '★4.9 · 리뷰 2,585 · 10,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/24~26 도착 예정 · 재고 114',
+      cond: 'white (본체 + 진공백 일부) · 진공백 옵션 별도 (30Pcs 3 Size / 10Pcs 21×22cm 등)',
+      caution: 'KC 인증정보 판매자 미제공 · 평평한 상태여야 진공 · 검색 카드의 알뜰마트 ₩4,150은 다른 판매자 페이지',
+      img: 'images/31-ali-vacuum-sealer.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3mD73w9',
+      kw: '진공 포장기 실러 진공펌프 식품 보관 과일 육류 스낵'
+    },
     {
       id: 'deal-hellosleep', platform: 'ohou', group: 'living', cat: 'fabric', store: '오늘의집',
       name: '헬로우슬립 카스테라 워싱 차렵이불세트 43컬러',
@@ -702,7 +806,10 @@
     a.href = p.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.setAttribute('aria-label', p.name + ' · 정가 ' + formatNumber(p.orig) + '원, ' + p.pct + '% 할인 특가 ' + formatNumber(p.price) + '원 · ' + p.store + '에서 보기');
+    var ariaPrice = (p.orig && p.pct)
+      ? '정가 ' + formatNumber(p.orig) + '원, ' + p.pct + '% 할인 특가 ' + formatNumber(p.price) + '원'
+      : '특가 ' + formatNumber(p.price) + '원';
+    a.setAttribute('aria-label', p.name + ' · ' + ariaPrice + ' · ' + p.store + '에서 보기');
 
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
@@ -710,12 +817,14 @@
     badges.className = 'deal-badges';
     var b1 = document.createElement('span');
     b1.className = 'deal-badge';
-    b1.textContent = '오늘의 특가';
-    var b2 = document.createElement('span');
-    b2.className = 'deal-badge pct-badge';
-    b2.textContent = p.pct + '%↓';
+    b1.textContent = p.badge || '오늘의 특가';
     badges.appendChild(b1);
-    badges.appendChild(b2);
+    if (p.pct) {
+      var b2 = document.createElement('span');
+      b2.className = 'deal-badge pct-badge';
+      b2.textContent = p.pct + '%↓';
+      badges.appendChild(b2);
+    }
     thumb.appendChild(badges);
 
     if (p.img) {
@@ -746,10 +855,13 @@
     var dealPrice = document.createElement('div');
     dealPrice.className = 'deal-price';
 
-    var orig = document.createElement('span');
-    orig.className = 'orig';
-    orig.textContent = formatNumber(p.orig) + '원';
-    orig.setAttribute('aria-hidden', 'true');
+    if (p.orig) {
+      var orig = document.createElement('span');
+      orig.className = 'orig';
+      orig.textContent = formatNumber(p.orig) + '원';
+      orig.setAttribute('aria-hidden', 'true');
+      dealPrice.appendChild(orig);
+    }
 
     var line = document.createElement('div');
     line.className = 'price-line';
@@ -767,7 +879,6 @@
       tag.textContent = p.ptag;
       line.appendChild(tag);
     }
-    dealPrice.appendChild(orig);
     dealPrice.appendChild(line);
 
     body.appendChild(store);
@@ -897,13 +1008,35 @@
     if (state.q) {
       countEl.textContent = '“' + state.q + '” 검색 결과 ' + list.length + '개';
     } else if (state.tab === 'all') {
-      countEl.textContent = '오늘의 특가 ' + list.length + '개 · 2026-12-20 기준';
+      var nNovel = list.filter(function (p) { return (p.section || 'deal') === 'novel'; }).length;
+      countEl.textContent = '전체 ' + list.length + '개 · 🔥 신박템 ' + nNovel + ' + 오늘의 특가 ' + (list.length - nNovel) + ' · 2026-12-20 기준';
     } else {
-      countEl.textContent = tabName(state.tab) + ' 특가 ' + list.length + '개';
+      countEl.textContent = tabName(state.tab) + ' ' + list.length + '개';
     }
 
-    list.forEach(function (p) {
-      gridEl.appendChild(buildCard(p));
+    var groups = [];
+    SECTIONS.forEach(function (s) {
+      var items = list.filter(function (p) { return (p.section || 'deal') === s.id; });
+      if (items.length) groups.push({ sec: s, items: items });
+    });
+    var showHead = groups.length > 1;
+    groups.forEach(function (g) {
+      if (showHead) {
+        var head = document.createElement('div');
+        head.className = 'sec-head';
+        var title = document.createElement('h2');
+        title.className = 'sec-title';
+        title.textContent = g.sec.title;
+        var cnt = document.createElement('span');
+        cnt.className = 'sec-count';
+        cnt.textContent = g.items.length + '종';
+        head.appendChild(title);
+        head.appendChild(cnt);
+        gridEl.appendChild(head);
+      }
+      g.items.forEach(function (p) {
+        gridEl.appendChild(buildCard(p));
+      });
     });
   }
 
