@@ -27,8 +27,10 @@
     --deal: #C81E1E;
     --on-deal: #FFFFFF;
     --warn: #8A4B00;
+    --deal-ink: #C81E1E;
     --cat-charge: #B8336A;
     --cat-desk: #2E6FD6;
+    --cat-bath: #0E7C86;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -43,8 +45,10 @@
       --deal: #C81E1E;
       --on-deal: #FFFFFF;
       --warn: #F0B65A;
+      --deal-ink: #FF9B9B;
       --cat-charge: #FF8DC0;
       --cat-desk: #6FA8FF;
+      --cat-bath: #5FD3DC;
     }
   }
   * { box-sizing: border-box; }
@@ -335,6 +339,13 @@
     line-height: 1.3;
     color: var(--quiet);
   }
+  .hook-line {
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--deal-ink);
+  }
   .price {
     font-size: 17px;
     font-weight: 800;
@@ -470,7 +481,7 @@
 <div class="wrap">
   <header class="head">
     <h1 class="title">유사장 꿀템 특가 모음판</h1>
-    <p class="sub">2026-12-23 저가 디지털 액세서리만 모았어요. 알리익스프레스 가성비 IT 템 5종 + 오늘의집 충전·데스크·소형가전 특가 3종, 총 8종. 맨 위 🔥 오늘의 대표 특가부터 보세요.</p>
+    <p class="sub">2026-12-23 저가 디지털·생활 꿀템 8종이에요. 알리익스프레스 5종 + 오늘의집 3종. 맨 위 대표 특가는 신생아·아기 목욕물(38~40℃)을 감으로 맞추지 않고 눈으로 딱 확인하는 「자가발전 LED 샤워 수온 모니터」예요.</p>
   </header>
 
   <nav class="shortcuts" aria-label="바로가기">
@@ -499,7 +510,7 @@
 
   <footer class="foot">
     <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다. 알리익스프레스 어필리에이트 활동으로도 소정의 수수료를 받을 수 있습니다.</p>
-    <p><strong>2026-12-23 특가 기준</strong> · 저가 디지털 액세서리 8종(알리익스프레스 5 · 오늘의집 3) 가격은 2026-12-23 13:40~14:10에 다시 조회한 값이에요. 오늘의집 쿠폰가·결제할인, 알리 옵션(플러그·용량·색상)·쿠폰·환율에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
+    <p><strong>2026-12-23 특가 기준</strong> · 저가 디지털·생활 꿀템 8종(알리익스프레스 5 · 오늘의집 3) 가격은 2026-12-23 13:40~14:10에 다시 조회한 값이고, 맨 위 자가발전 LED 샤워 수온 모니터는 2026-12-20 18:40~18:55에 조회한 값이에요. 오늘의집 쿠폰가·결제할인, 알리 옵션(플러그·용량·색상)·쿠폰·환율에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
     <p>가격·재고·배송 조건은 조회 시점 기준이며 달라질 수 있어요. "국내 최저가" 비교는 2026-12-23 다나와·쿠팡·에누리 검색 기준이에요. 상품 카드의 링크는 제휴 링크이며, 클릭 시 페이지 유입 UTM(utm_source·utm_medium·utm_campaign·utm_content)과 함께 GA4로 클릭 이벤트(click_deal)가 전송돼요.</p>
   </footer>
 </div>
@@ -510,7 +521,8 @@
 
   var CATS = {
     charge: { label: '충전·케이블',   color: 'var(--cat-charge)' },
-    desk:   { label: '데스크·차량IT', color: 'var(--cat-desk)' }
+    desk:   { label: '데스크·차량IT', color: 'var(--cat-desk)' },
+    bath:   { label: '욕실·생활',     color: 'var(--cat-bath)' }
   };
 
   var TABS = [
@@ -529,8 +541,22 @@
     { id: 'ohou',     title: '오늘의집' }
   ];
 
-  /* 2026-12-23 '저가 디지털 액세서리' 단일 타깃 8종 — 알리익스프레스 5 + 오늘의집 3 */
+  /* 2026-12-23 '저가 디지털·생활 꿀템' 단일 타깃 8종 — 알리익스프레스 5 + 오늘의집 3
+     메인 1번(대표 특가)은 「자가발전 LED 샤워 수온 모니터」 고정 */
   var PRODUCTS = [
+    {
+      id: 'ali-shower-thermometer', platform: 'ali', section: 'featured', featured: true, cat: 'bath', store: '알리익스프레스',
+      name: '자가발전 LED 샤워 수온 모니터',
+      hook: '신생아·아기 목욕물 38~40℃, 감으로 맞추지 말고 눈으로 딱 확인하세요',
+      price: 14700, ptag: '3개+ 11,850', badge: '🔥 오늘의 대표 특가',
+      meta: '★4.7 (399) · 2,000+ 판매',
+      ship: '배송비 ₩1,300 별도 · 12/28~30 도착 예정 · 3개 이상 개당 ₩11,850',
+      cond: 'LS-01 / LS-05(색상 2종) · ₩14,700 + 배송비 ₩1,300 · 배터리·전원 없이 물 흐름 자가발전 · 샤워헤드·호스 사이 장착 · LED 실시간 수온(39.5℃ 등) + 타이머',
+      caution: '수압 약화·발전 소음·장착 각도에 따른 화면 가림 후기 · 배송비 포함 실결제 약 ₩16,000 · 1점 후기 15건 · 3개 이상 구매 시 개당 ₩11,850',
+      img: 'images/00-ali-shower-thermometer.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3iBcUzr',
+      kw: '샤워 수온계 온도계 수온 모니터 목욕 아기 신생아 육아 샤워기'
+    },
     {
       id: 'ali-toocki-67w-gan', platform: 'ali', section: 'featured', featured: true, cat: 'charge', store: '알리익스프레스',
       name: 'Toocki 67W GaN 디지털 디스플레이 충전기 (KR 플러그 · USB-C 2 + USB-A 1)',
@@ -578,18 +604,6 @@
       img: 'images/04-ali-homefish-monitor-lightbar.jpg',
       url: 'https://s.click.aliexpress.com/e/_c3bEVkU6',
       kw: '모니터 라이트바 스크린바 조명 데스크 lamp'
-    },
-    {
-      id: 'ali-essager-powerbank', platform: 'ali', section: 'ali', featured: false, cat: 'charge', store: '알리익스프레스',
-      name: 'Essager 10000mAh 보조배터리 (22.5W PD · 내장 USB-C/라이트닝 케이블 · 디지털 표시)',
-      orig: 20925, price: 18447, pct: 12, ptag: '₩6,000 쿠폰', badge: '오늘의 특가',
-      meta: '★4.9 · 리뷰 783 · 2,000+ 판매 · ESSAGER 공식 97.5%',
-      ship: '무료배송 · 1/2~10 도착 예정 · 최대 3개 · ₩50,000 이상 ₩6,000 할인',
-      cond: '10000mAh 블랙 ₩20,925 → ₩18,447 · 20000/30000mAh 옵션 별도 · 내장 USB-C·라이트닝 케이블 · LED 램프 · 디지털 잔량 표시 · PD/QC',
-      caution: '스펙란 최대 출력 18W 표기(제목 22.5W) · 1점 후기 10건 중 "실측 최대 9.7W" 지적 1건 · 배송 1/2~10으로 느림 · KC 인증 표시 없음',
-      img: 'images/05-ali-essager-powerbank.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3OCsb5Y',
-      kw: '보조배터리 powerbank 충전기 배터리 essager'
     },
     {
       id: 'ali-toocki-car-charger', platform: 'ali', section: 'ali', featured: false, cat: 'desk', store: '알리익스프레스',
@@ -781,6 +795,16 @@
     name.className = 'name';
     name.textContent = p.name;
 
+    body.appendChild(store);
+    body.appendChild(name);
+
+    if (p.hook) {
+      var hook = document.createElement('div');
+      hook.className = 'hook-line';
+      hook.textContent = p.hook;
+      body.appendChild(hook);
+    }
+
     var dealPrice = document.createElement('div');
     dealPrice.className = 'deal-price';
 
@@ -810,8 +834,6 @@
     }
     dealPrice.appendChild(line);
 
-    body.appendChild(store);
-    body.appendChild(name);
     body.appendChild(dealPrice);
 
     if (p.meta) {
