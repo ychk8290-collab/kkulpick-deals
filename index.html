@@ -6,6 +6,14 @@
 <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <title>유사장 꿀템 특가 모음판</title>
+<!-- GA4 (kkulpick-deals · G-W51VQHBVJG, 2026-12-23 발급) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-W51VQHBVJG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-W51VQHBVJG');
+</script>
 <style>
   :root {
     --ground: #F6F7F9;
@@ -19,13 +27,8 @@
     --deal: #C81E1E;
     --on-deal: #FFFFFF;
     --warn: #8A4B00;
-    --cat-bath: #2E6FD6;
-    --cat-home: #6E56CF;
-    --cat-snack: #C27000;
-    --cat-fabric: #0B7A70;
-    --cat-digital: #B8336A;
-    --cat-kitchen: #2F855A;
-    --cat-tool: #475569;
+    --cat-charge: #B8336A;
+    --cat-desk: #2E6FD6;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -40,13 +43,8 @@
       --deal: #C81E1E;
       --on-deal: #FFFFFF;
       --warn: #F0B65A;
-      --cat-bath: #6FA8FF;
-      --cat-home: #A797FF;
-      --cat-snack: #F0A83C;
-      --cat-fabric: #5FD0C2;
-      --cat-digital: #FF8DC0;
-      --cat-kitchen: #6FD6A0;
-      --cat-tool: #B6C2CF;
+      --cat-charge: #FF8DC0;
+      --cat-desk: #6FA8FF;
     }
   }
   * { box-sizing: border-box; }
@@ -152,7 +150,7 @@
   }
   .search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
 
-  /* ---------- category tabs ---------- */
+  /* ---------- filter tabs ---------- */
   .tabs {
     display: flex;
     gap: 8px;
@@ -238,6 +236,7 @@
     line-height: 1.3;
     letter-spacing: -0.02em;
   }
+  .sec-head.is-featured .sec-title { font-size: 21px; }
   .sec-count {
     font-size: 13px;
     font-weight: 600;
@@ -255,6 +254,7 @@
     transition: transform 120ms ease-out;
   }
   .card:active { transform: scale(.97); }
+  .card.is-featured { box-shadow: inset 0 0 0 1.5px var(--deal); }
   .thumb {
     position: relative;
     display: block;
@@ -470,7 +470,7 @@
 <div class="wrap">
   <header class="head">
     <h1 class="title">유사장 꿀템 특가 모음판</h1>
-    <p class="sub">2026-12-23 오늘의집 오늘의딜·식품/생활 특가 9종 + 알리익스프레스 오늘의 특가 4종, 총 13종을 모았어요. 위에 오늘의집 9종(음식·간식 5종 + 생활·가전 4종), 아래에 알리 1만 원 이하 꿀템 4종이 이어집니다.</p>
+    <p class="sub">2026-12-23 저가 디지털 액세서리만 모았어요. 알리익스프레스 가성비 IT 템 5종 + 오늘의집 충전·데스크·소형가전 특가 3종, 총 8종. 맨 위 🔥 오늘의 대표 특가부터 보세요.</p>
   </header>
 
   <nav class="shortcuts" aria-label="바로가기">
@@ -486,10 +486,10 @@
 
   <div class="search">
     <label class="sr-only" for="q">상품 검색</label>
-    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 이불, 키위, 물티슈">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="상품 검색 · 예) 충전기, 케이블, 라이트, 무드등">
   </div>
 
-  <div class="tabs" id="tabs" role="tablist" aria-label="플랫폼 필터"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="카테고리 · 플랫폼 필터"></div>
 
   <div class="meta-row">
     <p class="count" id="count" aria-live="polite"></p>
@@ -499,8 +499,8 @@
 
   <footer class="foot">
     <p class="disclosure">이 페이지의 일부 링크는 오늘의집 큐레이터 활동 및 제휴 마케팅으로 소정의 수수료를 제공받을 수 있습니다. 알리익스프레스 어필리에이트 활동으로도 소정의 수수료를 받을 수 있습니다.</p>
-    <p><strong>2026-12-23 특가 기준</strong> · 오늘의집 9종과 알리익스프레스 4종은 2026-12-23 08:40~08:55에 조회한 가격이에요. 오늘만 적용되는 한정 딜·쿠폰가·결제할인가가 섞여 있어 조건(쿠폰 받기, 카카오페이 10% 결제할인, 토스 5~10% 결제할인, 오늘의딜 자정 마감, 알리 ₩10,000 이상 무료배송, 옵션 선택 등)에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
-    <p>가격·재고·배송 조건은 조회 시점 기준이며 달라질 수 있어요. 오늘의 특가는 한정 수량이거나 다음 날 가격이 바뀔 수 있어요.</p>
+    <p><strong>2026-12-23 특가 기준</strong> · 저가 디지털 액세서리 8종(알리익스프레스 5 · 오늘의집 3) 가격은 2026-12-23 13:40~14:10에 다시 조회한 값이에요. 오늘의집 쿠폰가·결제할인, 알리 옵션(플러그·용량·색상)·쿠폰·환율에 따라 실제 결제 금액이 달라질 수 있어요. 알리 상품의 평점·리뷰·판매량은 유사 상품까지 합산한 수치(Total)예요.</p>
+    <p>가격·재고·배송 조건은 조회 시점 기준이며 달라질 수 있어요. "국내 최저가" 비교는 2026-12-23 다나와·쿠팡·에누리 검색 기준이에요. 상품 카드의 링크는 제휴 링크이며, 클릭 시 페이지 유입 UTM(utm_source·utm_medium·utm_campaign·utm_content)과 함께 GA4로 클릭 이벤트(click_deal)가 전송돼요.</p>
   </footer>
 </div>
 
@@ -509,188 +509,175 @@
   'use strict';
 
   var CATS = {
-    bath:    { label: '욕실·생활',     color: 'var(--cat-bath)' },
-    home:    { label: '가전·인테리어', color: 'var(--cat-home)' },
-    snack:   { label: '음식·간식',     color: 'var(--cat-snack)' },
-    fabric:  { label: '패브릭·침구',   color: 'var(--cat-fabric)' },
-    digital: { label: '디지털·액세서리', color: 'var(--cat-digital)' },
-    kitchen: { label: '주방·생활',     color: 'var(--cat-kitchen)' },
-    tool:    { label: '공구·차량',     color: 'var(--cat-tool)' }
+    charge: { label: '충전·케이블',   color: 'var(--cat-charge)' },
+    desk:   { label: '데스크·차량IT', color: 'var(--cat-desk)' }
   };
 
   var TABS = [
-    { id: 'all',    label: '전체' },
-    { id: 'food',   label: '음식·간식' },
-    { id: 'living', label: '생활·가전' },
-    { id: 'ohou',   label: '오늘의집', sepBefore: true },
-    { id: 'ali',    label: '알리익스프레스' }
+    { id: 'all',      label: '전체' },
+    { id: 'featured', label: '오늘의 특가' },
+    { id: 'charge',   label: '충전·케이블' },
+    { id: 'desk',     label: '데스크·차량IT' },
+    { id: 'ali',      label: '알리익스프레스', sepBefore: true },
+    { id: 'ohou',     label: '오늘의집' }
   ];
 
-  /* 섹션 순서: 오늘의집 오늘의 특가 → 알리익스프레스 오늘의 특가 */
+  /* 전체 보기 섹션 순서: 오늘의 대표 특가 → 알리익스프레스 → 오늘의집 */
   var SECTIONS = [
-    { id: 'ohou', title: '오늘의집 오늘의 특가' },
-    { id: 'ali',  title: '알리익스프레스 오늘의 특가' }
+    { id: 'featured', title: '🔥 오늘의 대표 특가', featured: true },
+    { id: 'ali',      title: '알리익스프레스' },
+    { id: 'ohou',     title: '오늘의집' }
   ];
 
-  /* 2026-12-23 오늘의집 오늘의딜·식품/생활 특가 9종(음식·간식 5 · 생활·가전 4) + 알리익스프레스 오늘의 특가 4종 — 총 13종 */
+  /* 2026-12-23 '저가 디지털 액세서리' 단일 타깃 8종 — 알리익스프레스 5 + 오늘의집 3 */
   var PRODUCTS = [
     {
-      id: 'deal-joseon-kimchi', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
-      name: '조선호텔 특제육수 포기김치 4kg',
-      orig: 42960, price: 34900, pct: 18, badge: '오늘의 특가',
-      meta: '★4.9 · 리뷰 3,794 · 구매 1위 반찬·장류',
-      ship: '무료배송 · 일반택배 · 12/30(수) 이내 도착 예정 83% · 제주·도서산간 배송 불가',
-      cond: '피코크 조선호텔 김치 4kg 34,900원 · 8kg 64,900원 · 조선호텔 특제육수 · 냉장 일반택배',
-      caution: '도착 예정 12/30(수)로 다소 늦음 · 반품비 3,000원(무료배송 6,000원) · 제주·도서산간 배송 불가',
-      img: 'images/01-joseon-kimchi-4kg.jpg',
-      url: 'https://ozip.me/Z3m3ezn?af',
-      kw: '김치 포기김치 조선호텔 반찬 냉장'
+      id: 'ali-toocki-67w-gan', platform: 'ali', section: 'featured', featured: true, cat: 'charge', store: '알리익스프레스',
+      name: 'Toocki 67W GaN 디지털 디스플레이 충전기 (KR 플러그 · USB-C 2 + USB-A 1)',
+      orig: 37263, price: 16332, pct: 56, ptag: 'KR 플러그', badge: '🔥 오늘의 대표 특가',
+      meta: '★4.9 · 리뷰 2,252 · 10,000+ 판매 · KC 안전인증',
+      ship: '무료배송 · 12/27~29 도착 예정 · 최대 3개 · 무료반품',
+      cond: '67W KR 플러그 블랙 ₩37,263 → ₩16,332(56%) · KC 인증 HU101170-24015 · PD/PPS/QC4.0 · 디지털 출력 표시 · 다나와 국내 65W 3포트 GaN 최저 16,990~25,700원',
+      caution: 'KR 플러그 옵션 선택(기본 EU 플러그) · 출력은 포트·기기별로 다름 · 3점 이하 후기 36건 · 1점 후기 0건',
+      img: 'images/01-ali-toocki-67w-gan.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3LrdiWe',
+      kw: '충전기 gan 67w 65w usb-c pd toocki 디스플레이'
     },
     {
-      id: 'deal-salmon-slices', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
-      name: '늘신선 [순차출고] 노르웨이 슈페리어등급 생연어 슬라이스 1kg / 500g / 300g 항공직송',
-      orig: 66000, price: 37800, pct: 42, ptag: '결제할인 10%', badge: '오늘의 특가',
-      meta: '★4.8 · 리뷰 1,550 · 구매 1위 수산·건해산',
-      ship: '무료배송 · 평일 12:00 전 결제 시 오늘출발 · 12/29(화) 이내 도착 예정 85% · 제주·도서산간 배송 불가',
-      cond: '슬라이스 1kg 37,800원 · 500g 24,900원 · 300g 18,800원 · 필렛 선택 · 항공직송 · 순차출고',
-      caution: '도착 예정 12/29(화) · 1kg 기준 가격 · 반품비 4,000원 · 제주·도서산간 배송 불가',
-      img: 'images/02-salmon-slices.jpg',
-      url: 'https://ozip.me/amaaB5Y?af',
-      kw: '연어 생연어 연어슬라이스 회 수산 회식'
+      id: 'ohou-econer-cube-multitap', platform: 'ohou', section: 'featured', featured: true, cat: 'charge', store: '오늘의집',
+      name: '에코너 큐브 납작 고용량멀티탭 USB-C타입 충전 + 3구 멀티탭 (선 없는 플러그형)',
+      orig: 39800, price: 21500, pct: 45, ptag: '쿠폰가 18,275', badge: '🔥 오늘의 대표 특가',
+      meta: '★4.8 · 리뷰 2,682 · 구매 7위 멀티탭·전기코드',
+      ship: '무료배송 · 내일 출발 · 12/28(월) 이내 도착 예정 92% · 제주·도서산간 5,000원',
+      cond: '39,800원 → 21,500원(45%) → 쿠폰 받기 시 18,275원 · 4000W 16A · USB-C 5V 3.1A + USB-A · 3구 · KC 인증 HU040204-23002A · 옵션 MT01(플러그형) / MT25(모카 그레이 3m) 등',
+      caution: '쿠폰 받기 필요 · 과부하차단 기능 없음(Q&A) · 옵션별 가격 상이 · 반품비 5,000원(무료배송 시 10,000원) · 틈새 배선 노출 문의 1건',
+      img: 'images/02-ohou-econer-cube-multitap.jpg',
+      url: 'https://ozip.me/dKpXAci?af',
+      kw: '멀티탭 큐브 멀티탭 usb 충전 콘센트 전기'
     },
     {
-      id: 'deal-maeil-soy', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
-      name: '매일유업 *매일두유 고단백+고단백 검은콩 혼합구성 190ml 총 48팩',
-      orig: 79200, price: 34900, pct: 55, ptag: '쿠폰가 32,806', badge: '오늘의 특가',
-      meta: '★5.0 · 리뷰 509 · 구매 1위 우유·두유',
-      ship: '무료배송 · 평일 12:00 전 결제 시 오늘출발 · 12/28(월) 이내 도착 예정 90% · 제주도·도서산간 5,000원',
-      cond: '고단백 24팩 + 고단백 검은콩 24팩(총 48팩) 190ml · 특가 34,900원 → 쿠폰 받기 시 32,806원',
-      caution: '쿠폰 받기 필요 · 도착 예정 12/28 · 반품비 3,000원',
-      img: 'images/03-maeil-soy-48.jpg',
-      url: 'https://ozip.me/uxtTfc9?af',
-      kw: '두유 매일두유 고단백 검은콩 음료 우유'
-    },
-    {
-      id: 'deal-fertile-eggs', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
-      name: '늘신선 [동물복지] 농장직송 국내산 백색 유정란 30구+30구 / 대란',
-      orig: 39900, price: 20090, pct: 49, ptag: '쿠폰가 18,081', badge: '오늘의 특가',
-      meta: '★4.6 · 리뷰 773 · 구매 3위 정육·계란',
-      ship: '무료배송 · 12/30(수) 이내 도착 예정 81% · 제주·도서산간 배송 불가',
-      cond: '30구+30구(총 60구) 대란 · 특가 20,090원 → 쿠폰 받기 시 18,081원 · 동물복지 백색 유정란',
-      caution: '도착 예정 12/30(수) · 후기 "노른자 터짐" 일부(도움 43) · Q&A 배송 지연 문의 일부 미답변 · 반품비 6,000원',
-      img: 'images/04-fertile-eggs-60.jpg',
-      url: 'https://ozip.me/CZFgGq6?af',
-      kw: '계란 유정란 대란 동물복지 식품'
-    },
-    {
-      id: 'deal-acafela', platform: 'ohou', group: 'food', section: 'ohou', cat: 'snack', store: '오늘의집',
-      name: '빙그레 아카페라 3종 1L*12입 (아메리카노·헤이즐넛·과테말라)',
-      orig: 32100, price: 15915, pct: 50, ptag: '쿠폰가 16,915', badge: '오늘의 특가',
-      meta: '★5.0 · 구매 1위 커피음료 · 최근 1,771개 판매',
-      ship: '무료배송 · 12/28(월) 이내 도착 예정 92% · 제주도·도서산간 7,000원',
-      cond: '1L×12입 3종 · 특가 19,900원 → 쿠폰가 16,915원 → 장바구니 1,000원 쿠폰 15,915원 · 아메리카노/헤이즐넛 20,500원 · 과테말라 19,900원 · 6+6(500ml) 20,300~20,500원',
-      caution: '옵션별 가격 상이 · 쿠폰·1만 원 이상 장바구니 쿠폰 필요 · 반품비 3,000원',
-      img: 'images/05-acafela-1l-12.jpg',
-      url: 'https://ozip.me/kxeZV3K?af',
-      kw: '커피 아카페라 빙그레 커피음료 1L'
-    },
-    {
-      id: 'deal-lifenet-shampoo', platform: 'ohou', group: 'living', section: 'ohou', cat: 'bath', store: '오늘의집',
-      name: '라이프넷 1+1 맥주효모 탈모증상 완화 두피케어 샴푸 1000ml (총 2개)',
-      orig: 52000, price: 16900, pct: 67, ptag: '쿠폰가 16,055', badge: '오늘의 특가',
-      meta: '★4.7 · 리뷰 911 · 구매 9위 샴푸·린스',
-      ship: '무료배송 · 평일 12:00 전 결제 시 오늘출발 · 12/28(월) 이내 도착 예정 89% · 제주·도서산간 4,000원',
-      cond: '1000ml 2개(1+1) 16,900원 → 쿠폰가 16,055원 · 맥주효모 · 탈모증상 완화 기능성 화장품',
-      caution: '쿠폰 받기 필요 · 후기 일부 "린스 없이 쓰면 뻑뻑함" · 반품비 3,000원',
-      img: 'images/06-lifenet-shampoo-2.jpg',
-      url: 'https://ozip.me/HB0NEHo?af',
-      kw: '샴푸 맥주효모 탈모 두피케어 라이프넷'
-    },
-    {
-      id: 'deal-softtouch-towel', platform: 'ohou', group: 'living', section: 'ohou', cat: 'bath', store: '오늘의집',
-      name: '소프트터치 [사은품] 호텔수건 40수 코마사 고중량 프리미엄 타올 10장(+리본포장) (10color)',
-      orig: 45000, price: 33900, pct: 24, ptag: '쿠폰가 27,400', badge: '오늘의 특가',
-      meta: '★4.7 · 리뷰 11,563 · 구매 14위 세면타월',
-      ship: '무료배송 · 평일 13:00 전 결제 시 오늘출발 · 12/28(월) 이내 도착 예정 91% · 제주·도서산간 3,000원',
-      cond: '40수 코마사 200g 10장 33,900원(리본포장) → 쿠폰가 27,400원 · 고리형 34,900원 · 10색 · 토스 최대 5% 결제할인',
-      caution: '옵션(고리형·리본형)별 가격 상이 · 쿠폰·토스 할인 필요 · Q&A "세탁 후 올 풀림" 1건 · 반품비 3,000원',
-      img: 'images/07-softtouch-towel-10.jpg',
-      url: 'https://ozip.me/uPct2vk?af',
-      kw: '수건 호텔수건 타월 세면타올 소프트터치'
-    },
-    {
-      id: 'deal-drdwater-showerhead', platform: 'ohou', group: 'living', section: 'ohou', cat: 'bath', store: '오늘의집',
-      name: '닥터워터 원터치/온오프필터 샤워기+1.5/2m PVC호스 모음',
-      orig: 38900, price: 15994, pct: 58, ptag: '쿠폰+토스', badge: '오늘의 특가',
-      meta: '★4.9 · 리뷰 36,333 · 최근 44,957개 판매',
-      ship: '무료배송 · 12/28(월) 이내 도착 예정 92% · 제주·도서산간 3,000원',
-      cond: '원터치/온오프필터 샤워기+1.5m/2m PVC호스 · 특가 25,900원 → 최대 35% 쿠폰 16,835원 → 토스 5% 결제할인 15,994원',
-      caution: '옵션(원터치/온오프·호스 길이)별 가격 상이 · 쿠폰·토스 할인 필요 · 반품비 3,000원',
-      img: 'images/08-dr-water-showerhead.jpg',
-      url: 'https://ozip.me/qT1C7fD?af',
-      kw: '샤워기 필터샤워기 닥터워터 온오프 원터치 욕실'
-    },
-    {
-      id: 'deal-xylec-airfryer', platform: 'ohou', group: 'living', section: 'ohou', cat: 'home', store: '오늘의집',
-      name: '자일렉 글라스 에어프라이어 4.5L 유리 바스켓 (오븐장갑+패드 증정)',
-      orig: 189000, price: 89000, pct: 52, ptag: '쿠폰가 79,000', badge: '오늘의 특가',
-      meta: '★4.8 · 리뷰 1,904 · 구매 1위 에어프라이어·튀김기',
-      ship: '무료배송 · 평일 14:00 전 결제 시 오늘출발 · 12/28(월) 이내 도착 예정 93% · 제주·도서산간 4,000원',
-      cond: '4.5L 유리 바스켓 89,000원 → 쿠폰가 79,000원 → 장바구니 5% 쿠폰 75,050원 · 1200W · KC 인증(HU072440-23005A) · 오븐장갑·패드 증정 · 무이자 6개월 월 14,834원',
-      caution: '유리 바스켓 무거움 후기 · 장바구니 쿠폰 필요 · Q&A "작동 시 불 깜빡임" 미답변 1건 · 반품비 4,000원',
-      img: 'images/09-xylec-glass-airfryer.jpg',
-      url: 'https://ozip.me/UUJTQQx?af',
-      kw: '에어프라이어 자일렉 글라스 유리 에어프라이기 주방가전'
-    },
-    {
-      id: 'ali-65w-keychain-cable', platform: 'ali', group: 'living', section: 'ali', cat: 'digital', store: '알리익스프레스',
-      name: '1/2PCS 4 in 1 65W 키체인 충전 케이블 (USB-C · V/A/W 디스플레이 표시)',
+      id: 'ali-65w-keychain-cable', platform: 'ali', section: 'ali', featured: false, cat: 'charge', store: '알리익스프레스',
+      name: '1/2PCS 4 in 1 65W 키체인 충전 케이블 (USB-C · V/A/W 디스플레이)',
       orig: 6415, price: 3340, pct: 47, ptag: '특가', badge: '오늘의 특가',
       meta: '★4.7 · 리뷰 4,331 · 10,000+ 판매',
       ship: '₩10,000 이상 무료배송 · 12/27~29 도착 예정 · 398개 남음',
-      cond: 'Blue/Black/Purple/Green 단품 · SET1/SET2 선택 · ₩6,415 → ₩3,340 · 4 in 1 멀티 케이블 · 최대 65W · V/A/W 전력 표시 · 키링형',
+      cond: 'Blue/Black/Purple/Green 단품 · SET1/SET2 선택 · ₩6,415 → ₩3,340 · 4 in 1 멀티 케이블 · 최대 65W · V/A/W 전력 표시 · 키링형 · 국내 4in1 키링 케이블 9,800~14,900원',
       caution: 'SET1/SET2 옵션 구성 확인 · 상품 사진의 디스플레이 예시는 240W 표기(판매 제목·스펙은 최대 65W) · ₩10,000 미만 단독 구매 시 배송비 · KC 인증 표시 없음 · 1점 후기 94',
-      img: 'images/10-ali-65w-keychain-cable.jpg',
+      img: 'images/03-ali-65w-keychain-cable.jpg',
       url: 'https://s.click.aliexpress.com/e/_c3kqAdLU',
       kw: '케이블 충전케이블 usb-c 키링 65w 멀티케이블'
     },
     {
-      id: 'ali-earphone-cleaning-pen', platform: 'ali', group: 'living', section: 'ali', cat: 'digital', store: '알리익스프레스',
-      name: '이어폰 청소펜 클리닝 브러시 (블루투스 이어폰 · 카메라 렌즈 먼지 제거)',
-      price: 1225, ptag: '특가', badge: '오늘의 특가',
-      meta: '★4.8 · 리뷰 3,942 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/27~29 도착 예정 · 323개 남음',
-      cond: 'Black/White 1Pc · White/Black 2Pcs · 1 White+1 Black 선택 · ₩1,225 · 소프트 브러시 + 금속 팁 · 이어폰·충전포트·카메라 렌즈용',
-      caution: '₩10,000 미만 단독 구매 시 배송비 · KC 인증 표시 없음 · 1점 후기 35',
-      img: 'images/11-ali-earphone-cleaning-pen.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c3VS7tge',
-      kw: '이어폰 청소 이어폰청소펜 청소브러시 클리너'
+      id: 'ali-homefish-monitor-lightbar', platform: 'ali', section: 'ali', featured: false, cat: 'desk', store: '알리익스프레스',
+      name: 'HOMEFISH 50cm 모니터 라이트바 (USB 전원 · 무단계 디밍 · 스크린 행잉)',
+      orig: 20960, price: 8822, pct: 58, ptag: '90일 최저가', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 1,047 · 5,000+ 판매',
+      ship: '₩10,000 이상 무료배송 · 12/27~29 도착 예정 · 최대 3개 · 무료반품',
+      cond: 'Black/White · ₩20,960 → ₩8,822 · 50cm · USB 전원 · 무단계 밝기·색온도 조절 · 60분 타이머 · 국내 50cm 라이트바 2.5만 원대(위니즈 25,880원)',
+      caution: 'KC 인증 정보 판매자 미제공 · "고정이 조금 불안정" 후기 · 비프음이 민감한 사람에겐 거슬릴 수 있음 · 1·2점 후기 0건 · ₩10,000 미만 단독 구매 시 배송비',
+      img: 'images/04-ali-homefish-monitor-lightbar.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3bEVkU6',
+      kw: '모니터 라이트바 스크린바 조명 데스크 lamp'
     },
     {
-      id: 'ali-shower-head-brush', platform: 'ali', group: 'living', section: 'ali', cat: 'bath', store: '알리익스프레스',
-      name: '10PCS 스테인리스 샤워기 헤드 청소 침 브러시 세트 (멀티 사이즈 노즐 막힘 제거)',
-      orig: 1305, price: 1303, ptag: '특가', badge: '오늘의 특가',
-      meta: '★4.8 · 리뷰 1,107 · 5,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/27~29 도착 예정 · 64개 남음',
-      cond: '1 Box(10개) ₩1,303 · 5 Box · 10 Box 선택 · 스테인리스 침 브러시 · 멀티 사이즈 샤워헤드 물때·이물질 제거',
-      caution: '1 Box = 10개입 · ₩1,305 → ₩1,303(₩2 할인) · ₩10,000 미만 단독 구매 시 배송비 · 1점 후기 13 · KC 인증 표시 없음',
-      img: 'images/12-ali-shower-head-brush.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c349iWiQ',
-      kw: '샤워기 청소 브러시 샤워헤드 물때 제거 욕실청소'
+      id: 'ali-essager-powerbank', platform: 'ali', section: 'ali', featured: false, cat: 'charge', store: '알리익스프레스',
+      name: 'Essager 10000mAh 보조배터리 (22.5W PD · 내장 USB-C/라이트닝 케이블 · 디지털 표시)',
+      orig: 20925, price: 18447, pct: 12, ptag: '₩6,000 쿠폰', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 783 · 2,000+ 판매 · ESSAGER 공식 97.5%',
+      ship: '무료배송 · 1/2~10 도착 예정 · 최대 3개 · ₩50,000 이상 ₩6,000 할인',
+      cond: '10000mAh 블랙 ₩20,925 → ₩18,447 · 20000/30000mAh 옵션 별도 · 내장 USB-C·라이트닝 케이블 · LED 램프 · 디지털 잔량 표시 · PD/QC',
+      caution: '스펙란 최대 출력 18W 표기(제목 22.5W) · 1점 후기 10건 중 "실측 최대 9.7W" 지적 1건 · 배송 1/2~10으로 느림 · KC 인증 표시 없음',
+      img: 'images/05-ali-essager-powerbank.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c3OCsb5Y',
+      kw: '보조배터리 powerbank 충전기 배터리 essager'
     },
     {
-      id: 'ali-silicone-broom', platform: 'ali', group: 'living', section: 'ali', cat: 'bath', store: '알리익스프레스',
-      name: '실리콘 마법 빗자루 스퀴지 (바닥·화장실 물기·머리카락 제거 · 1PCS/2PCS)',
-      price: 3020, ptag: '특가', badge: '오늘의 특가',
-      meta: '★4.5 · 리뷰 3,112 · 10,000+ 판매',
-      ship: '₩10,000 이상 무료배송 · 12/27~29 도착 예정 · 584개 남음',
-      cond: 'Gray 1PC ₩3,020 · Gray/Blue 2PCS 선택 · 실리콘 스퀴지+빗자루 · 바닥 물기·먼지·털 제거 · 가벼운 무게',
-      caution: '상품 사진은 2PCS 예시(₩3,020은 1PC 기준) · "not effective" 태그 68 · 후기 일부 "가볍지만 약함" · ₩10,000 미만 단독 구매 시 배송비',
-      img: 'images/13-ali-silicone-broom.jpg',
-      url: 'https://s.click.aliexpress.com/e/_c365HVMA',
-      kw: '빗자루 실리콘빗자루 스퀴지 물기제거 청소'
+      id: 'ali-toocki-car-charger', platform: 'ali', section: 'ali', featured: false, cat: 'desk', store: '알리익스프레스',
+      name: 'Toocki 4in1 105W 차량용 충전기 (리트랙터블 케이블 · 디지털 표시 · 듀얼 USB-C)',
+      orig: 37066, price: 15603, pct: 58, ptag: '특가', badge: '오늘의 특가',
+      meta: '★4.9 · 리뷰 979 · 5,000+ 판매',
+      ship: '무료배송 · 12/27~29 도착 예정 · 최대 3개 · 무료반품',
+      cond: 'USB C and Lightning / 그레이 ₩37,066 → ₩15,603 · 4 in 1 · 총 출력 최대 105W(단일 45W) · 듀얼 USB-C + 듀얼 USB-A · 리트랙터블 케이블 · 디지털 표시 · 다나와 국내 동일모델 Toocki TQ-CC42 최저 20,320원',
+      caution: '옵션(케이블 타입) 선택 · "105W"는 전체 포트 합산 최대 출력 · 3점 이하 후기 14건 · KC 인증 표시 없음',
+      img: 'images/06-ali-toocki-car-charger.jpg',
+      url: 'https://s.click.aliexpress.com/e/_c2JRw0g6',
+      kw: '차량용 충전기 차량 usb-c 시거잭 toocki'
+    },
+    {
+      id: 'ohou-mooas-3in1-charger', platform: 'ohou', section: 'ohou', featured: false, cat: 'charge', store: '오늘의집',
+      name: "무아스 '옵션할인' 23W 플랫스퀘어 3in1 고속 무선충전기 무드등 거치대",
+      orig: 34900, price: 29800, pct: 14, ptag: '14%↓', badge: '오늘의 특가',
+      meta: '★4.8 · 리뷰 1,107 · 구매 7위 휴대폰액세서리',
+      ship: '무료배송 · 내일 출발 · 12/28(월) 이내 도착 예정 91% · 제주·도서산간 3,000원',
+      cond: '34,900원 → 29,800원 · 애플워치 버전 / 갤럭시워치 버전 선택 · 스마트폰+워치+무드등 3in1 · 각도 조절 거치대',
+      caution: '에어팟 충전 불가 후기(교환 후에도 동일) · 갤럭시워치 울트라2·워치9 호환 불가 · 워치 버전 옵션 선택 필요 · 반품비 2,500원(무료배송 시 5,000원)',
+      img: 'images/07-ohou-mooas-3in1-charger.jpg',
+      url: 'https://ozip.me/ZpWfPE7?af',
+      kw: '무선충전기 3in1 거치대 무드등 무아스'
+    },
+    {
+      id: 'ohou-rena-mushroom-lamp', platform: 'ohou', section: 'ohou', featured: false, cat: 'desk', store: '오늘의집',
+      name: '레나에너지 무선 충전식 비비드 머쉬룸 LED 단스탠드 (밝기·빛색상 조절 · 10colors)',
+      orig: 50000, price: 21800, pct: 56, ptag: '쿠폰가 18,748', badge: '오늘의 특가',
+      meta: '★4.7 · 리뷰 2,485 · 무드등',
+      ship: '무료배송 · 12/30(수) 이내 도착 예정 · 제주·도서산간 3,000원',
+      cond: '50,000원 → 21,800원(56%) → 쿠폰 받기 시 18,748원 · 10colors · 무선 충전식 · 밝기/빛색상 변경 · 전용 어댑터 KC JU10246-24001',
+      caution: '도착 예정 12/30(수) · 쿠폰 받기 필요 · [키치 핑크] 12/15~ 순차 출고 · "터치해도 불이 안 꺼짐" 불량 문의 다수 · 배터리 짧음 후기 · USB-A to C 충전만(C to C PD 불가) · 반품비 3,000원',
+      img: 'images/08-ohou-rena-mushroom-lamp.jpg',
+      url: 'https://ozip.me/AISTSJG?af',
+      kw: '무드등 단스탠드 LED 조명 머쉬룸 인테리어'
     }
   ];
+
+  var LIST_DATE = '2026-12-23';
+
+  /* ---------- GA4 클릭 추적: 유입 UTM을 읽어 상품 클릭 이벤트에 함께 전송 ---------- */
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var UTM = (function () {
+    var out = {};
+    try {
+      var sp = new URLSearchParams(window.location.search || '');
+      UTM_KEYS.forEach(function (k) {
+        var v = sp.get(k);
+        if (v) out[k] = String(v).slice(0, 120);
+      });
+    } catch (e) {}
+    return out;
+  })();
+
+  function trackDealClick(p) {
+    if (typeof window.gtag !== 'function') return;
+    var catLabel = CATS[p.cat] ? CATS[p.cat].label : p.cat;
+    var params = {
+      deal_id: p.id,
+      deal_name: p.name,
+      platform: p.platform === 'ali' ? 'aliexpress' : 'ohou',
+      store: p.store,
+      category: catLabel,
+      price: p.price,
+      original_price: p.orig || 0,
+      discount_rate: p.pct || 0,
+      currency: 'KRW',
+      featured: !!p.featured,
+      link_url: p.url,
+      list_date: LIST_DATE,
+      utm_source: UTM.utm_source || '',
+      utm_medium: UTM.utm_medium || '',
+      utm_campaign: UTM.utm_campaign || '',
+      utm_content: UTM.utm_content || '',
+      utm_term: UTM.utm_term || '',
+      items: [{
+        item_id: p.id,
+        item_name: p.name,
+        item_brand: p.store,
+        item_category: catLabel,
+        price: p.price,
+        currency: 'KRW',
+        quantity: 1
+      }]
+    };
+    window.gtag('event', 'click_deal', params);
+  }
 
   var state = { tab: 'all', q: '' };
 
@@ -699,11 +686,17 @@
   var countEl = document.getElementById('count');
   var qEl = document.getElementById('q');
 
+  function matchTab(p, tab) {
+    if (tab === 'all') return true;
+    if (tab === 'featured') return !!p.featured;
+    if (tab === 'charge' || tab === 'desk') return p.cat === tab;
+    return p.platform === tab;
+  }
+
   function tabCount(id) {
-    if (id === 'all') return PRODUCTS.length;
     var n = 0;
     for (var i = 0; i < PRODUCTS.length; i++) {
-      if (PRODUCTS[i].platform === id || PRODUCTS[i].group === id) n++;
+      if (matchTab(PRODUCTS[i], id)) n++;
     }
     return n;
   }
@@ -735,14 +728,17 @@
     var catColor = cat ? cat.color : 'var(--faint)';
 
     var a = document.createElement('a');
-    a.className = 'card deal';
+    a.className = 'card deal' + (p.featured ? ' is-featured' : '');
     a.href = p.url;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
+    a.setAttribute('data-deal-id', p.id);
+    a.setAttribute('data-platform', p.platform === 'ali' ? 'aliexpress' : 'ohou');
     var ariaPrice = (p.orig && p.pct)
       ? '정가 ' + formatNumber(p.orig) + '원, ' + p.pct + '% 할인 특가 ' + formatNumber(p.price) + '원'
       : '특가 ' + formatNumber(p.price) + '원';
     a.setAttribute('aria-label', p.name + ' · ' + ariaPrice + ' · ' + p.store + '에서 보기');
+    a.addEventListener('click', function () { trackDealClick(p); });
 
     var thumb = document.createElement('div');
     thumb.className = 'thumb';
@@ -902,6 +898,7 @@
       btn.className = 'tab';
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', state.tab === t.id ? 'true' : 'false');
+      btn.setAttribute('data-tab', t.id);
 
       var label = document.createElement('span');
       label.textContent = t.label + ' (' + tabCount(t.id) + ')';
@@ -918,7 +915,7 @@
   function filtered() {
     var q = state.q;
     return PRODUCTS.filter(function (p) {
-      if (state.tab !== 'all' && p.platform !== state.tab && p.group !== state.tab) return false;
+      if (!matchTab(p, state.tab)) return false;
       if (!q) return true;
       var cat = CATS[p.cat];
       var hay = (p.name + ' ' + p.store + ' ' + (cat ? cat.label : '') + ' ' + (p.kw || '')).toLowerCase();
@@ -941,23 +938,23 @@
     if (state.q) {
       countEl.textContent = '“' + state.q + '” 검색 결과 ' + list.length + '개';
     } else if (state.tab === 'all') {
-      var nOhou = list.filter(function (p) { return p.platform === 'ohou'; }).length;
       var nAli = list.filter(function (p) { return p.platform === 'ali'; }).length;
-      countEl.textContent = '전체 ' + list.length + '개 · 오늘의집 ' + nOhou + ' + 알리익스프레스 ' + nAli + ' · 2026-12-23 기준';
+      var nOhou = list.filter(function (p) { return p.platform === 'ohou'; }).length;
+      countEl.textContent = '전체 ' + list.length + '개 · 알리익스프레스 ' + nAli + ' + 오늘의집 ' + nOhou + ' · ' + LIST_DATE + ' 기준';
     } else {
       countEl.textContent = tabName(state.tab) + ' ' + list.length + '개';
     }
 
-    var groups = [];
-    SECTIONS.forEach(function (s) {
-      var items = list.filter(function (p) { return (p.section || 'deal') === s.id; });
-      if (items.length) groups.push({ sec: s, items: items });
-    });
-    var showHead = groups.length > 1;
-    groups.forEach(function (g) {
-      if (showHead) {
+    if (state.tab === 'all') {
+      /* 전체 보기: 🔥 오늘의 대표 특가 → 알리익스프레스 → 오늘의집 섹션으로 나눠 보여줘요. */
+      var groups = [];
+      SECTIONS.forEach(function (s) {
+        var items = list.filter(function (p) { return p.section === s.id; });
+        if (items.length) groups.push({ sec: s, items: items });
+      });
+      groups.forEach(function (g) {
         var head = document.createElement('div');
-        head.className = 'sec-head';
+        head.className = 'sec-head' + (g.sec.featured ? ' is-featured' : '');
         var title = document.createElement('h2');
         title.className = 'sec-title';
         title.textContent = g.sec.title;
@@ -967,10 +964,16 @@
         head.appendChild(title);
         head.appendChild(cnt);
         gridEl.appendChild(head);
-      }
-      g.items.forEach(function (p) {
-        gridEl.appendChild(buildCard(p));
+        g.items.forEach(function (p) {
+          gridEl.appendChild(buildCard(p));
+        });
       });
+      return;
+    }
+
+    /* 필터 보기: 평면 목록 */
+    list.forEach(function (p) {
+      gridEl.appendChild(buildCard(p));
     });
   }
 
